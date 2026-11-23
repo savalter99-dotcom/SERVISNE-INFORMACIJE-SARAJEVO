@@ -117,7 +117,20 @@ function vrijemePrekida(n) {
 
 // ------------------------------------------------------------ prikaz
 
-const IKONE = { voda: "💧", struja: "⚡", plin: "🔥", grijanje: "♨️" };
+const IKONE = {
+  voda: '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>',
+  struja: '<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>',
+  plin: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+  grijanje: '<path d="M7 4c-2 3 2 4 0 7M12 4c-2 3 2 4 0 7M17 4c-2 3 2 4 0 7M4 15h16v5H4z"/>',
+  ostalo: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+};
+
+function ikona(usluga) {
+  const s = el("span", { class: "usluga", title: usluga });
+  s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ` +
+    `stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IKONE[usluga] || IKONE.ostalo}</svg>`;
+  return s;
+}
 
 function el(tag, attrs = {}, ...djeca) {
   const e = document.createElement(tag);
@@ -157,8 +170,8 @@ function kartica({ najava: n, razlog }, sada) {
 
   return el("article", { class: "kartica" + (zavrseno ? " prosla" : "") + (n.primjer ? " je-primjer" : "") },
     el("div", { class: "kartica-glava" },
-      el("span", { class: "usluga", title: n.usluga }, IKONE[n.usluga] || "ℹ️"),
-      el("div", {}, el("h2", {}, n.naslov), el("p", { class: "izvor" }, n.izvor))),
+      ikona(n.usluga),
+      el("div", {}, el("p", { class: "izvor" }, `${n.usluga} · ${n.izvor}`), el("h2", {}, n.naslov))),
     oznake,
     el("p", { class: "termin" }, vrijemePrekida(n)),
     mjesta,
@@ -220,6 +233,12 @@ function pokreni() {
         ? "Trenutno nedostupan izvor: " + nedostupni.map(i => i.naziv).join(", ") + "." : "";
       const o = new Date(p.osvjezeno);
       $("#osvjezeno").textContent = `${datumTxt(o)} u ${satTxt(o)}`;
+      $("#osvjezeno-kratko").textContent = `${o.getDate()}. ${o.getMonth() + 1}. ${o.getFullYear()}. ${satTxt(o)}`;
+      const sad = new Date();
+      $("#stat-ukupno").textContent = p.najave.length;
+      $("#stat-u-toku").textContent = p.najave.filter(n => {
+        const iv = interval(n); return iv && iv[0] <= sad && iv[1] > sad; }).length;
+      $("#stat-izvori").textContent = p.izvori.length;
       $("#izvori").replaceChildren(...p.izvori.map(i =>
         el("li", {}, el("a", { href: i.url, target: "_blank", rel: "noopener" }, i.naziv),
           ` (${i.usluga}) — ${i.status === "ok" ? "dostupan" : "nedostupan pri zadnjem osvježavanju"}`)));

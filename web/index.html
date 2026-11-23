@@ -5,55 +5,101 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Servisne informacije Sarajevo</title>
   <meta name="description" content="Najave prekida i radova u Sarajevu na jednom mjestu — pretraga po naselju i ulici.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+  <meta name="theme-color" content="#0f1412">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%230f1412%22/><path d=%22M4 24 12 11l4 6 3-4 9 11z%22 fill=%22%23e2581c%22/></svg>">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="zaglavlje">
+  <div class="traka">
     <div class="sadrzaj">
-      <h1>Servisne informacije Sarajevo</h1>
-      <p class="podnaslov">Najave prekida i radova na jednom mjestu. Trenutno: voda (ViK Sarajevo).</p>
+      <a class="znak" href="./" aria-label="Servisne informacije Sarajevo — početna">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e2581c"/><path d="M4 24 12 11l4 6 3-4 9 11z" fill="#0f1412"/></svg>
+        Servisne <small>Sarajevo</small>
+      </a>
+      <p class="traka-meta">Osvježeno <b id="osvjezeno-kratko">—</b></p>
+    </div>
+  </div>
+
+  <header class="hero">
+    <svg class="hero-greben" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#ffffff" fill-opacity=".05" d="M0 250 120 180l90 50 130-120 110 90 90-60 140 110 120-150 150 130 110-70 130 90 120-60 130 70V420H0z"/>
+      <path fill="#ffffff" fill-opacity=".06" d="M0 320 160 240l110 60 150-110 120 80 130-50 150 90 140-110 170 100 140-60 170 80V420H0z"/>
+      <path fill="#000000" fill-opacity=".35" d="M0 380 200 320l160 40 180-70 160 50 200-60 180 60 160-40 200 50V420H0z"/>
+    </svg>
+    <div class="sadrzaj">
+      <p class="natpis">Voda · Struja · Plin · Grijanje</p>
+      <h1>Servisne <span>informacije</span></h1>
+      <p class="podnaslov">Najave prekida i radova u Sarajevu na jednom mjestu. Trenutno: voda (ViK Sarajevo).</p>
+      <ul class="hero-stat" aria-label="Pregled">
+        <li><b id="stat-ukupno">—</b><span>najava</span></li>
+        <li><b id="stat-u-toku">—</b><span>u toku</span></li>
+        <li><b id="stat-izvori">—</b><span>izvora</span></li>
+      </ul>
     </div>
   </header>
 
   <main class="sadrzaj">
-    <p id="primjer-upozorenje" class="upozorenje" hidden>
-      <strong>PRIMJER:</strong> zvanični izvor nije bio dostupan pri zadnjem osvježavanju, pa su
-      prikazani izmišljeni primjeri koji služe samo za prikaz stranice. To <strong>nisu</strong> stvarne najave.
-    </p>
-    <p id="izvori-greska" class="greska" hidden></p>
-
     <section class="kontrole" aria-label="Pretraga i filteri">
       <label for="pretraga" class="labela">Ulica ili naselje</label>
-      <input id="pretraga" type="search" placeholder="npr. Dobrinja, Zagrebačka, Kosevo…" autocomplete="off">
-      <div class="filteri" role="group" aria-label="Period">
-        <button type="button" data-period="sve" aria-pressed="true">Sve</button>
-        <button type="button" data-period="danas" aria-pressed="false">Danas</button>
-        <button type="button" data-period="sutra" aria-pressed="false">Sutra</button>
-        <button type="button" data-period="sedmica" aria-pressed="false">Ova sedmica</button>
+      <div class="polje">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg>
+        <input id="pretraga" type="search" placeholder="npr. Dobrinja, Zagrebačka, Kosevo…" autocomplete="off">
       </div>
-      <div class="filteri" role="group" aria-label="Vrsta">
-        <button type="button" data-vrsta="sve" aria-pressed="true">Sve vrste</button>
-        <button type="button" data-vrsta="planirani radovi" aria-pressed="false">Planirani radovi</button>
-        <button type="button" data-vrsta="kvar" aria-pressed="false">Kvar</button>
-        <button type="button" data-vrsta="redukcija" aria-pressed="false">Redukcija</button>
+      <div class="filter-redovi">
+        <div>
+          <p class="filter-naziv" id="f-period">Period</p>
+          <div class="filteri" role="group" aria-labelledby="f-period">
+            <button type="button" data-period="sve" aria-pressed="true">Sve</button>
+            <button type="button" data-period="danas" aria-pressed="false">Danas</button>
+            <button type="button" data-period="sutra" aria-pressed="false">Sutra</button>
+            <button type="button" data-period="sedmica" aria-pressed="false">Ova sedmica</button>
+          </div>
+        </div>
+        <div>
+          <p class="filter-naziv" id="f-vrsta">Vrsta</p>
+          <div class="filteri" role="group" aria-labelledby="f-vrsta">
+            <button type="button" data-vrsta="sve" aria-pressed="true">Sve vrste</button>
+            <button type="button" data-vrsta="planirani radovi" aria-pressed="false">Planirani radovi</button>
+            <button type="button" data-vrsta="kvar" aria-pressed="false">Kvar</button>
+            <button type="button" data-vrsta="redukcija" aria-pressed="false">Redukcija</button>
+          </div>
+        </div>
       </div>
-      <p id="broj" class="broj" aria-live="polite"></p>
     </section>
 
+    <div class="obavijesti">
+      <p id="primjer-upozorenje" class="upozorenje" hidden>
+        <strong>PRIMJER:</strong> zvanični izvor nije bio dostupan pri zadnjem osvježavanju, pa su
+        prikazani izmišljeni primjeri koji služe samo za prikaz stranice. To <strong>nisu</strong> stvarne najave.
+      </p>
+      <p id="izvori-greska" class="greska" hidden></p>
+    </div>
+
+    <div class="lista-glava">
+      <h2>Najave</h2>
+      <p id="broj" class="broj" aria-live="polite"></p>
+    </div>
     <section id="najave" class="najave" aria-label="Najave"></section>
     <p id="prazno" class="prazno" hidden>Nema najava za odabranu pretragu i filtere.</p>
   </main>
 
   <footer class="podnozje">
     <div class="sadrzaj">
-      <p>Zadnje osvježavanje: <strong id="osvjezeno">—</strong></p>
-      <p>Izvori:</p>
-      <ul id="izvori"></ul>
-      <p class="napomena">Ova stranica samo prikuplja javno objavljene najave i može kasniti ili pogrešno
-        prepoznati ulice i termine. <strong>Mjerodavni su isključivo zvanični izvori</strong> — uvijek
-        provjerite originalnu objavu.</p>
+      <div>
+        <h2>Zadnje osvježavanje</h2>
+        <p><strong id="osvjezeno">—</strong></p>
+      </div>
+      <div>
+        <h2>Izvori</h2>
+        <ul id="izvori"></ul>
+      </div>
+      <div>
+        <h2>Napomena</h2>
+        <p class="napomena">Ova stranica samo prikuplja javno objavljene najave i može kasniti ili pogrešno
+          prepoznati ulice i termine. <strong>Mjerodavni su isključivo zvanični izvori</strong> — uvijek
+          provjerite originalnu objavu.</p>
+      </div>
     </div>
   </footer>
 </body>
